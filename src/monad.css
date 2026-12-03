@@ -61,3 +61,62 @@
 @media(max-width:700px) and (min-width:641px){:root{--monad-nav:76px}}
 /* Very short landscape/zoomed screens use ordinary flow for access to all controls. */
 @media(max-height:430px){.monad-experience{height:auto}.monad-sticky{height:auto;position:relative;top:auto;overflow:visible}.monad-layer{position:relative;min-height:520px;inset:auto;visibility:visible!important;opacity:1!important;mask-image:none!important;-webkit-mask-image:none!important;pointer-events:auto!important;--monad-scale:1!important;--monad-copy:1!important}.monad-progress,.monad-anchor{display:none}}
+
+
+/* Minimal editorial polish. No changes to sticky scenes, mask reveals, zoom,
+   canvas, globe controls, or any application/data logic. */
+:root{--radius:12px;--shadow:none}
+.site-header{background:#132620;backdrop-filter:none}
+.logo .logo-mark{border:0}
+.nav-cta,.btn,.monad-cta,.monad-quiet{border-radius:8px;box-shadow:none}
+.btn-primary:hover:not(:disabled){box-shadow:none}
+.monad-opening{background:radial-gradient(ellipse at 70% 45%,#29453d 0%,#10251f 64%)}
+.monad-stars{opacity:.28}
+.monad-heading h1{margin-top:0;letter-spacing:-.055em}
+.monad-subtitle{font-size:clamp(22px,2.6vw,39px);letter-spacing:-.025em}
+.monad-quiet{background:transparent;border-color:transparent;text-decoration:underline;text-underline-offset:4px}
+.monad-atlas-controls{gap:4px}
+.monad-atlas-controls button,.monad-location{background:transparent;border:0;border-radius:6px;color:#f1ead3}
+.monad-location select{background:#172f29}
+.atlas-beacon span{border:0;background:#142a24d9;box-shadow:none}
+.monad-opening-bottom{justify-content:center}
+.monad-chapter-copy{bottom:9%}
+.monad-chapter-copy h2{margin:10px 0 22px}
+.monad-chapter-copy .monad-kicker{letter-spacing:.12em}
+.monad-season-light{background:linear-gradient(0deg,#10251fd9 0%,#10251f45 30%,transparent 65%)}
+.monad-season-0 .monad-season-light{background:linear-gradient(0deg,#35251ed9 0%,#56392c35 30%,transparent 65%)}
+.monad-season-1 .monad-season-light{background:linear-gradient(0deg,#2e221bd9 0%,#2e221b35 30%,transparent 65%)}
+.monad-season-2 .monad-season-light{background:linear-gradient(0deg,#1a303ed9 0%,#203d5030 30%,transparent 65%)}
+.section-head{margin-bottom:26px}
+.section-head h2{letter-spacing:-.04em;font-size:clamp(36px,4.8vw,64px)}
+.section-head p{margin-top:12px}
+.planner-section{background:#223c35}
+.account-section{background:#1c3830}
+.glass-panel{background:none;border:0;box-shadow:none;backdrop-filter:none;padding:0}
+.choice{background:transparent;border-radius:8px;box-shadow:none}
+.choice:hover,.choice.selected{box-shadow:none}
+.choice.selected{background:#d2b68018;border-color:#d9b77a}
+.season-icon{background:transparent;box-shadow:none}
+.planner-label b{background:transparent;border:0;box-shadow:none}
+.planner-label{margin-top:24px}
+.estimate-card,.stop-card,.info-card,.auth-card,.proposal-form,.proposal-summary,.vehicle-showcase,.map-panel,.saved-proposals,.reviews{box-shadow:none;border-radius:var(--radius)}
+.feature-art,.mini-art,.explorer-art,.itinerary-mini,.stop-art,.estimate-art,.summary-art{border-radius:var(--radius)}
+.estimate-art,.summary-art{border-radius:0}
+.estimate-art:after,.summary-art:after{display:none}
+.lift:hover{box-shadow:none}
+.spec-grid>div{background:transparent;border:0;border-top:1px solid #cdd5c5;border-radius:0;padding:14px 0}
+.accordion{gap:0}
+.accordion-item,.accordion-item.expanded{background:transparent;border:0;border-bottom:1px solid #cbd4c5;border-radius:0;box-shadow:none}
+.accordion-item button{padding-left:0;padding-right:0}
+.accordion-item p{padding-left:0;padding-right:0}
+.info-card{background:transparent;border:0;padding-left:0;padding-right:0}
+.reviews{background:transparent;border:0;border-top:1px solid #cfd9c7;border-radius:0;padding-left:0;padding-right:0}
+.auth-card .auth-heading .logo-mark{box-shadow:none}
+.auth-tabs button.active{box-shadow:none}
+.saved-proposals{background:transparent}
+@media(max-width:700px){
+ .monad-heading h1{margin-top:0}
+ .monad-subtitle{font-size:clamp(21px,5vw,30px)}
+ .monad-chapter-copy{bottom:10%}
+ .monad-opening-bottom{justify-content:center}
+}

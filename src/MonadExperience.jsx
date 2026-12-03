@@ -3,8 +3,8 @@ import {AtlasGlobe} from './AtlasGlobe.jsx';
 import {Landscape,Icon} from './Art.jsx';
 import {seasons,stops} from './data.js';
 
-// Presentation only: references original repository season indexes and artwork.
-const chapters=[{season:3,kind:'lake'},{season:0,kind:'dune'},{season:1,kind:'eagle'},{season:2,kind:'mountain'}];
+// Existing seasons and artwork, with destination-led editorial titles.
+const chapters=[{season:3,kind:'lake',title:'Orog Lake',region:'SPRING · GOBI ALTAI'},{season:0,kind:'dune',title:'Khongoryn Els',region:'SUMMER · GOBI DESERT'},{season:1,kind:'eagle',title:'Bayan-Ölgii',region:'AUTUMN · WESTERN MONGOLIA'},{season:2,kind:'mountain',title:'Altai Mountains',region:'WINTER · WESTERN MONGOLIA'}];
 const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
 const ease=x=>x*x*(3-2*x);
 export function MonadExperience({soft,replay,onReplay,onSoft,onGoto,onSeason,onStop}){
@@ -48,16 +48,13 @@ export function MonadExperience({soft,replay,onReplay,onSoft,onGoto,onSeason,onS
        <div className="monad-stars" aria-hidden="true">{Array.from({length:90},(_,i)=><i key={i} style={{left:((i*73.31+7)%100)+'%',top:((i*47.73+13)%100)+'%',width:i%11===0?2:1,height:i%11===0?2:1,opacity:.15+i%5*.11}}/>)}</div>
        <div className="monad-opening-grid">
          <div className="monad-heading">
-           <div className="monad-kicker">ISLAY’S TRAVEL TO</div>
            <h1>MONAD</h1>
-           <p className="monad-subtitle">Western Mongolia.</p>
-           <p className="monad-line">From the Gobi to the Altai &amp; Eagle Hunters</p>
+           <p className="monad-subtitle">Mongolia.</p>
            <div className="monad-actions"><button className="monad-cta" onClick={()=>onGoto('journey')}>Start exploring <Icon name="arrow" size={17}/></button><button className="monad-quiet" onClick={()=>onGoto('proposal')}>Check availability</button></div>
-           <details className="monad-expedition"><summary>Expedition details</summary><p>Vast horizons. Wild roads. Ancient traditions. An overland expedition into the extraordinary heart of Mongolia.</p><div><span>From <strong>$3,500</strong> / person*</span><span>11–24 days · three routes</span><span>Difficulty 4 of 5</span></div><small>*Illustrative estimate only.</small></details>
+           <details className="monad-expedition"><summary>Expedition details</summary><div><span>From <strong>$3,500</strong> / person*</span><span>11–24 days · three routes</span><span>Difficulty 4 of 5</span></div><small>*Illustrative estimate only.</small></details>
          </div>
          <div className="monad-globe">
-           <div className="monad-globe-caption"><span>LIVE / EXPLORATION MODE</span><span>46.86° N · 103.84° E</span></div>
-           <div className="monad-atlas"><span className="monad-orbit" aria-hidden="true"/><span className="monad-orbit second" aria-hidden="true"/><AtlasGlobe replay={replay} soft={soft} focus={focus} onPick={pick} visible={soft||current===0}/></div>
+           <div className="monad-atlas"><AtlasGlobe replay={replay} soft={soft} focus={focus} onPick={pick} visible={soft||current===0}/></div>
            <div className="monad-atlas-controls">
              <label className="monad-location"><span className="monad-sr">Focus destination</span><Icon name="pin" size={16}/><select aria-label="Focus destination" value={focus===null?'':focus} onChange={e=>pick(e.target.value===''?null:Number(e.target.value))}><option value="">Mongolia</option>{stops.map((s,i)=><option key={s[0]} value={i}>{s[0]}</option>)}</select></label>
              <button aria-label="Replay globe opening" onClick={()=>{setFocus(null);onReplay()}}><Icon name="refresh" size={16}/> Replay</button>
@@ -66,12 +63,11 @@ export function MonadExperience({soft,replay,onReplay,onSoft,onGoto,onSeason,onS
            <div className="monad-map-note">Drag to explore · Natural Earth 1:50m · Not for navigation</div>
          </div>
        </div>
-       <div className="monad-opening-bottom"><span>01 / 05</span><button onClick={()=>onGoto('journey')}><Icon name="down" size={16}/> SCROLL TO DISCOVER</button><span>THE ROAD LESS TRAVELLED</span></div>
+       <div className="monad-opening-bottom"><button onClick={()=>onGoto('journey')}><Icon name="down" size={16}/> Scroll to explore</button></div>
      </section>
-     {chapters.map(({season,kind},i)=><section key={season} id={soft&&i===0?'journey':undefined} className={'monad-layer monad-season monad-season-'+season} {...layer(i+1)}>
+     {chapters.map(({season,kind,title,region},i)=><section key={season} id={soft&&i===0?'journey':undefined} className={'monad-layer monad-season monad-season-'+season} {...layer(i+1)}>
        <div className="monad-visual" aria-hidden="true"><Landscape kind={kind} id={'monad-chapter-'+season}/><div className="monad-season-light"/></div>
-       <div className="monad-chapter-copy"><div className="monad-kicker">{String(i+2).padStart(2,'0')} / 05 <span/> {seasons[season].range}</div><h2>{seasons[season].name}</h2><button className="monad-cta" onClick={()=>onSeason(season)}>Explore <Icon name="arrow" size={17}/></button></div>
-       <div className="monad-chapter-bottom"><span>WESTERN MONGOLIA</span><span>{seasons[season].range}</span></div>
+       <div className="monad-chapter-copy"><div className="monad-kicker">{region} · {seasons[season].range}</div><h2>{title}</h2><button className="monad-cta" onClick={()=>onSeason(season)}>Explore <Icon name="arrow" size={17}/></button></div>
      </section>)}
      {!soft&&<div className="monad-progress" aria-hidden="true"><i style={{transform:'scaleX('+((progress+1)/5)+')'}}/></div>}
    </div>
