@@ -21,7 +21,7 @@ export default function ImmersiveMotion({soft}){
   const touched=new Set();
   function setColor(value){
    if(value!==lastColor){root.style.setProperty('--monad-page-bg',value);lastColor=value}
-   const header=mixHex(value,'#101c1b',.36);
+   const header=mixHex(value,'#101419',.36);
    if(header!==lastHeader){root.style.setProperty('--monad-header-bg',header);lastHeader=header}
   }
   function measure(){

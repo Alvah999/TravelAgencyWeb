@@ -1,23 +1,23 @@
 // Pure visual math. All color changes are scroll-position driven and reversible.
 export const colors={
-  "opening": "#152e2a",
-  "spring": "#29443c",
-  "summer": "#503829",
-  "autumn": "#4b3029",
-  "winter": "#263d49",
-  "intro": "#30443e",
-  "planner": "#374635",
-  "vehicle": "#4c392e",
-  "explorer": "#48332b",
-  "route": "#293e48",
-  "itinerary": "#34443b",
-  "included": "#433a31",
-  "faq": "#333e49",
-  "account": "#23413b",
-  "proposal": "#40362f",
-  "footer": "#192e2b"
+  "opening": "#101419",
+  "spring": "#20262d",
+  "summer": "#101419",
+  "autumn": "#20262d",
+  "winter": "#101419",
+  "intro": "#20262d",
+  "planner": "#101419",
+  "vehicle": "#20262d",
+  "explorer": "#101419",
+  "route": "#20262d",
+  "itinerary": "#101419",
+  "included": "#20262d",
+  "faq": "#101419",
+  "account": "#20262d",
+  "proposal": "#101419",
+  "footer": "#20262d"
 };
-export const heroColors=["#152e2a","#29443c","#503829","#4b3029","#263d49"];
+export const heroColors=["#101419","#20262d","#101419","#20262d","#101419"];
 export const sectionColors=[["#journey-details","intro"],["#planner","planner"],["#vehicle","vehicle"],["#explorer","explorer"],["#route","route"],[".itinerary-section","itinerary"],[".included-section","included"],[".faq-section","faq"],["#account","account"],["#proposal","proposal"],["footer","footer"]];
 export function clamp(n,min=0,max=1){return Math.max(min,Math.min(max,n))}
 export function smooth(n){const t=clamp(n);return t*t*(3-2*t)}
@@ -30,7 +30,7 @@ export function sceneColor(colors,p){
  return mixHex(colors[i],colors[Math.min(colors.length-1,i+1)],smooth(n-i));
 }
 export function pageColor(regions,y,viewport){
- if(!regions.length)return '#152e2a';
+ if(!regions.length)return '#101419';
  let color=regions[0].color;
  for(let i=1;i<regions.length;i++){
   const prev=regions[i-1],next=regions[i];

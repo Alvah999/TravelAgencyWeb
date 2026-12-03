@@ -14,7 +14,7 @@ assert.equal(pageColor(regions,1300,800),regions[1].color);
 assert.equal(pageColor(regions,2500,800),regions[2].color);
 assert.equal(sectionColors.length,11);
 function luma(hex){return [1,3,5].map(i=>parseInt(hex.slice(i,i+2),16)/255).map(v=>v<=.04045?v/12.92:Math.pow((v+.055)/1.055,2.4)).reduce((s,v,i)=>s+v*[.2126,.7152,.0722][i],0)}
-for(const color of Object.values(colors)){assert((luma('#d1cbbd')+.05)/(luma(color)+.05)>=4.5,'Readable muted text on '+color)}
+for(const color of Object.values(colors)){assert((luma('#bac1c8')+.05)/(luma(color)+.05)>=4.5,'Readable muted text on '+color)}
 console.log('PASS: reversible color interpolation, scene order, and palette text contrast.');
 
 assert.equal(smoothingAlpha(0),0);
@@ -27,3 +27,8 @@ for(let i=0;i<sectionPalette.length;i++){
  if(i+1<sectionPalette.length)assert.equal(edge.bottom,sectionEdges(sectionPalette,colors.winter,i+1).top);
 }
 console.log('PASS: section colors remain distinct with matching adjacent edges; refresh-rate independent easing.');
+
+assert.equal(new Set(Object.values(colors)).size,2,'Only two section background colors');
+assert.deepEqual(new Set(Object.values(colors)),new Set(['#101419','#20262d']));
+for(const background of Object.values(colors))assert((luma('#d6b57e')+.05)/(luma(background)+.05)>=4.5,'Accent contrast');
+console.log('PASS: two cohesive dark backgrounds and accessible accent contrast.');
