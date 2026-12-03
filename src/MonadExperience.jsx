@@ -51,7 +51,7 @@ export function MonadExperience({soft,replay,onReplay,onSoft,onGoto,onSeason,onS
            <h1>MONAD</h1>
            <p className="monad-subtitle">Discover Mongolia.</p>
            <div className="monad-actions"><button className="monad-cta" onClick={()=>onGoto('journey')}>Start exploring <Icon name="arrow" size={17}/></button><button className="monad-quiet" onClick={()=>onGoto('proposal')}>Check availability</button></div>
-           <details className="monad-expedition"><summary>Expedition details</summary><p>From the dunes of Khongoryn Els to the lakes, mountains and eagle-hunting heritage of western Mongolia.</p><div><span>From <strong>$3,500</strong> / person*</span><span>11–24 days · three routes</span><span>Difficulty 4 of 5</span></div><small>*Illustrative estimate only.</small></details>
+           <details className="monad-expedition"><summary>Expedition details</summary><p>Gobi dunes, Altai mountains and eagle traditions.</p><div><span>From <strong>$3,500</strong> / person*</span><span>11–24 days · three routes</span><span>Difficulty 4 of 5</span></div><small>*Illustrative estimate only.</small></details>
          </div>
          <div className="monad-globe">
            <div className="monad-atlas"><AtlasGlobe replay={replay} soft={soft} focus={focus} onPick={pick} visible={soft||current===0}/></div>
