@@ -1,0 +1,10 @@
+import assert from 'node:assert/strict';
+import {price,stops,itinerary,seasons,routes,styles,emailOK,verifier,readLocal,writeLocal} from '../src/data.js';
+assert.equal(price(0,0,0),3500);
+assert.equal(price(1,2,2),8915);
+assert.equal(stops.length,12);assert.equal(itinerary.length,24);assert.equal(seasons.length,4);assert.equal(routes.length,3);assert.equal(styles.length,3);
+assert(emailOK('demo@example.com'));assert(!emailOK('bad-email'));
+const hash=await verifier('not-a-real-password','test-salt');assert.equal(hash.length,64);assert.equal(hash,await verifier('not-a-real-password','test-salt'));assert.notEqual(hash,await verifier('wrong-password','test-salt'));assert.notEqual(hash,await verifier('not-a-real-password','different-salt'));
+const store=new Map();globalThis.localStorage={getItem:k=>store.get(k)??null,setItem:(k,v)=>store.set(k,v)};
+assert.deepEqual(readLocal('test',[]),[]);assert(writeLocal('test',[{id:1}]));assert.deepEqual(readLocal('test',[]),[{id:1}]);assert(writeLocal('test',[]));assert.deepEqual(readLocal('test',null),[]);
+console.log('PASS: data counts, pricing, email validation, native Web Crypto SHA-256, storage serialization/deletion.');
