@@ -41,3 +41,11 @@ export function pageColor(regions,y,viewport){
  }
  return color;
 }
+
+// Time-based easing: consistent response at different display refresh rates.
+export function smoothingAlpha(ms,timeConstant=38){return 1-Math.exp(-clamp(ms,0,64)/timeConstant)}
+// Neighboring sections share the same edge color, but retain their own center.
+export function sectionEdges(palette,previous,index){
+ const base=palette[index];
+ return {base,top:mixHex(index===0?previous:palette[index-1],base,.5),bottom:index===palette.length-1?base:mixHex(base,palette[index+1],.5)};
+}

@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {colors,heroColors,sectionColors,clamp,smooth,mixHex,sceneColor,pageColor} from '../src/immersion.js';
+import {colors,heroColors,sectionColors,clamp,smooth,mixHex,sceneColor,pageColor,smoothingAlpha,sectionEdges} from '../src/immersion.js';
 assert.equal(mixHex('#000000','#ffffff',.5),'#808080');
 assert.equal(mixHex('#123456','#abcdef',-1),'#123456');
 assert.equal(mixHex('#123456','#abcdef',2),'#abcdef');
@@ -16,3 +16,14 @@ assert.equal(sectionColors.length,11);
 function luma(hex){return [1,3,5].map(i=>parseInt(hex.slice(i,i+2),16)/255).map(v=>v<=.04045?v/12.92:Math.pow((v+.055)/1.055,2.4)).reduce((s,v,i)=>s+v*[.2126,.7152,.0722][i],0)}
 for(const color of Object.values(colors)){assert((luma('#d1cbbd')+.05)/(luma(color)+.05)>=4.5,'Readable muted text on '+color)}
 console.log('PASS: reversible color interpolation, scene order, and palette text contrast.');
+
+assert.equal(smoothingAlpha(0),0);
+assert(smoothingAlpha(16.67,38)>.34);
+assert(Math.abs((1-smoothingAlpha(8,38))**2-(1-smoothingAlpha(16,38)))<1e-10);
+const sectionPalette=sectionColors.map(([,key])=>colors[key]);
+for(let i=0;i<sectionPalette.length;i++){
+ const edge=sectionEdges(sectionPalette,colors.winter,i);
+ assert.equal(edge.base,sectionPalette[i]);
+ if(i+1<sectionPalette.length)assert.equal(edge.bottom,sectionEdges(sectionPalette,colors.winter,i+1).top);
+}
+console.log('PASS: section colors remain distinct with matching adjacent edges; refresh-rate independent easing.');
