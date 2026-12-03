@@ -1,5 +1,5 @@
 {
-  "name": "explorer-company-western-mongolia",
+  "name": "monad-western-mongolia",
   "version": "1.0.0",
   "private": true,
   "type": "module",
@@ -7,7 +7,7 @@
     "dev": "vite --host 0.0.0.0",
     "build": "vite build",
     "preview": "vite preview --host 0.0.0.0",
-    "test": "node scripts/verify-data.mjs"
+    "test": "node scripts/verify-data.mjs && node scripts/verify-atlas.mjs"
   },
   "dependencies": {
     "react": "18.3.1",
@@ -16,7 +16,10 @@
     "@react-three/fiber": "8.17.10",
     "@react-three/drei": "9.117.3",
     "@fontsource/fredoka": "^5.1.0",
-    "@fontsource/nunito": "^5.1.0"
+    "@fontsource/nunito": "^5.1.0",
+    "world-atlas": "2.0.2",
+    "topojson-client": "3.1.0",
+    "d3-geo": "3.1.1"
   },
   "devDependencies": {
     "vite": "^5.4.11",
