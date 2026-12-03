@@ -1,0 +1,43 @@
+// Pure visual math. All color changes are scroll-position driven and reversible.
+export const colors={
+  "opening": "#152e2a",
+  "spring": "#29443c",
+  "summer": "#503829",
+  "autumn": "#4b3029",
+  "winter": "#263d49",
+  "intro": "#30443e",
+  "planner": "#374635",
+  "vehicle": "#4c392e",
+  "explorer": "#48332b",
+  "route": "#293e48",
+  "itinerary": "#34443b",
+  "included": "#433a31",
+  "faq": "#333e49",
+  "account": "#23413b",
+  "proposal": "#40362f",
+  "footer": "#192e2b"
+};
+export const heroColors=["#152e2a","#29443c","#503829","#4b3029","#263d49"];
+export const sectionColors=[["#journey-details","intro"],["#planner","planner"],["#vehicle","vehicle"],["#explorer","explorer"],["#route","route"],[".itinerary-section","itinerary"],[".included-section","included"],[".faq-section","faq"],["#account","account"],["#proposal","proposal"],["footer","footer"]];
+export function clamp(n,min=0,max=1){return Math.max(min,Math.min(max,n))}
+export function smooth(n){const t=clamp(n);return t*t*(3-2*t)}
+export function mixHex(a,b,t){
+ const u=clamp(t),x=[1,3,5].map(i=>parseInt(a.slice(i,i+2),16)),y=[1,3,5].map(i=>parseInt(b.slice(i,i+2),16));
+ return '#'+x.map((v,i)=>Math.round(v+(y[i]-v)*u).toString(16).padStart(2,'0')).join('');
+}
+export function sceneColor(colors,p){
+ const n=clamp(p,0,colors.length-1),i=Math.floor(n);
+ return mixHex(colors[i],colors[Math.min(colors.length-1,i+1)],smooth(n-i));
+}
+export function pageColor(regions,y,viewport){
+ if(!regions.length)return '#152e2a';
+ let color=regions[0].color;
+ for(let i=1;i<regions.length;i++){
+  const prev=regions[i-1],next=regions[i];
+  const half=Math.max(1,Math.min(viewport*.28,prev.height*.38,next.height*.38));
+  if(y<next.top-half)return color;
+  if(y<=next.top+half)return mixHex(color,next.color,smooth((y-next.top+half)/(2*half)));
+  color=next.color;
+ }
+ return color;
+}

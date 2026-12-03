@@ -1,0 +1,123 @@
+/* Full-bleed MONAD color journey. A shared background is interpolated by
+   scroll position; without JS/motion, each section has its own static color. */
+:root{
+ --monad-gutter:clamp(20px,5vw,84px);
+ --monad-page-bg:#152e2a;--monad-header-bg:#132620;
+ --monad-parallax-x:0px;--monad-parallax-y:0px;
+ --ink:#f2ead8;--muted:#d1cbbd;--paper:#152e2a;--cream:#263b35;
+ --line:#e4d9c03b;--monad-surface:#223630;
+ --monad-input:#192b29;--monad-muted:#d1cbbd;--monad-accent:#ebc78a;
+}
+@supports(background:color-mix(in srgb,red,blue)){
+ :root{--monad-surface:color-mix(in srgb,var(--monad-page-bg) 68%,#121e1d);--monad-input:color-mix(in srgb,var(--monad-page-bg) 46%,#111f1d)}
+}
+body{background:var(--monad-page-bg);color:var(--ink)}
+#main{width:100%;background:var(--monad-page-bg)}
+#main>section{width:100%;max-width:none;margin-inline:0}
+#main .section{width:100%;max-width:none;padding-inline:var(--monad-gutter);margin-inline:0}
+.nav-inner,.footer-inner,.footer-bottom{width:100%;max-width:none;padding-inline:var(--monad-gutter)}
+.monad-opening-grid{width:100%;max-width:none;padding-inline:var(--monad-gutter)}
+.site-header{background:var(--monad-header-bg);border-bottom-color:#e4d9c025}
+.site-header .nav-links.open{background:var(--monad-header-bg)}
+#journey-details{background:#30443e;color:var(--ink)}
+#planner{background:#374635;color:var(--ink)}
+#vehicle{background:#4c392e;color:var(--ink)}
+#explorer{background:#48332b;color:var(--ink)}
+#route{background:#293e48;color:var(--ink)}
+.itinerary-section{background:#34443b;color:var(--ink)}
+.included-section{background:#433a31;color:var(--ink)}
+.faq-section{background:#333e49;color:var(--ink)}
+#account{background:#23413b;color:var(--ink)}
+#proposal{background:#40362f;color:var(--ink)}
+footer{background:#192e2b;color:var(--ink)}
+[data-monad-flow=true] #main>section:not(.monad-experience),
+[data-monad-flow=true] footer{background:transparent}
+[data-monad-flow=true] .site-header{background:var(--monad-header-bg)}
+/* Retain the original full-screen scene masks, zoom timing and gradient
+   artwork treatment; only give the surrounding page a continuous palette. */
+.monad-experience{background:#152e2a}
+.monad-opening{background:radial-gradient(ellipse at 72% 45%,#29453d 0%,#152e2a 68%)}
+.monad-season-3{background:#29443c}
+.monad-season-0{background:#503829}
+.monad-season-1{background:#4b3029}
+.monad-season-2{background:#263d49}
+/* Dark matte controls and text contrast across every color in the sequence. */
+#main :is(.section-head p,.fine,.editorial-note,.eyebrow,.spec-grid small,.stop-nav,.reviews p,.reviews strong span,.auth-foot,.counter-row small,.optional,.saved-row small){color:var(--monad-muted)}
+#main .text-link{color:var(--monad-accent);border-color:#e6c68d65}
+#main .text-link:hover{color:#ffdfa6}
+#main :is(h2,h1) span{color:var(--monad-accent)}
+#main :is(.estimate-card,.stop-card,.auth-card,.proposal-form,.proposal-summary){
+ background:var(--monad-surface);color:var(--ink);border-color:var(--line);box-shadow:none
+}
+#main :is(.estimate-price,.summary-price){color:var(--ink)}
+#main :is(.estimate-price small,.summary-price small,.estimate-body dt,.confirmation dt){color:var(--monad-muted)}
+#main :is(.estimate-body dl>div,.confirmation dl>div,.spec-grid>div,.included-row,.reviews,.stepper,.counter-row,.saved-row){border-color:var(--line)}
+#main .vehicle-showcase{background:radial-gradient(ellipse at 50% 37%,#81775c,#39463d 82%);border-color:var(--line)}
+#main :is(.vehicle-tag,.vehicle-caption){color:#f5ead3}
+#main .map-panel{background:#1b3437;border:1px solid var(--line)}
+#main :is(.round-icon,.counter button,.stop-chips button){background:var(--monad-input);color:var(--ink);border-color:var(--line)}
+#main :is(.round-icon,.counter button):hover:not(:disabled){background:#425046}
+#main .stop-chips button b{color:#e6c28b}
+#main .stop-chips button.selected{background:#e5b977;color:#263b30;border-color:#e5b977}
+#main .stop-chips button.selected b{color:#3c4939}
+#main .accordion-item,#main .accordion-item.expanded{background:transparent;border-bottom-color:var(--line)}
+#main :is(.accordion-item p,.accordion-item button svg){color:var(--monad-muted)}
+#main .day-number{color:var(--monad-accent)}
+#main .view-days{color:var(--ink);border-color:var(--line)}
+#main .view-days:hover{background:#d9cba013}
+#main .info-card h3 span{background:transparent}
+#main .info-card h3 .yes,#main .included-row svg{color:#b1d2b2}
+#main .info-card h3 .no{color:#efbcab}
+#main .auth-tabs{background:var(--monad-input)}
+#main .auth-tabs button{color:var(--monad-muted)}
+#main .auth-tabs button.active{background:#43584b;color:#fff1d5;box-shadow:none}
+#main :is(.auth-card,.proposal-form) :is(input:not([type=checkbox]),select,textarea){background:var(--monad-input);color:var(--ink);border-color:#e4d9c04a;color-scheme:dark}
+#main :is(.auth-card,.proposal-form) :is(input,textarea)::placeholder{color:#b9c3b4;opacity:1}
+#main :is(.auth-card,.proposal-form) :is(input,select,textarea):focus{border-color:var(--monad-accent)}
+#main .proposal-form select:disabled{background:#30413a;color:#c8c8b8}
+#main :is(.auth-card,.proposal-form) input[type=checkbox]{accent-color:#e5b977}
+#main .stepper>span{color:var(--monad-muted)}
+#main .stepper b{background:#172c28;color:var(--monad-muted)}
+#main .stepper :is(.active,.done){color:var(--ink)}
+#main .stepper :is(.active,.done) b{background:#e5b977;color:#23352b}
+#main .stepper>i{background:var(--line)}
+#main .form-actions .btn-secondary{border-color:var(--line)}
+#main .confirmation-mark{background:#365747;color:#c0e2b9}
+#main .saved-proposals{border-color:var(--line)}
+#main .saved-proposals>h3 span{background:#334f43;color:#e8edd7}
+#main .delete-btn{color:#f2c0b0;background:#523b35;border-color:#b9827170}
+#main .delete-btn:hover{background:#65443a}
+#main .status.error{background:#51352f;color:#ffd1c1;border-color:#b87f6d}
+#main .status.success{background:#29493d;color:#cef0c6;border-color:#638c6c}
+footer .footer-inner p,footer .footer-bottom{color:var(--monad-muted)}
+/* The halo is supplemental: the native cursor remains visible and all
+   controls stay clickable. No custom cursor on touch or reduced motion. */
+.monad-cursor-halo{position:fixed;left:0;top:0;width:26px;height:26px;z-index:80;pointer-events:none;
+ border:1px solid #efd3a3aa;border-radius:50%;opacity:0;
+ transform:translate3d(var(--halo-x,-100px),var(--halo-y,-100px),0) translate(-50%,-50%);
+ transition:width .2s,height .2s,opacity .16s,border-color .2s;will-change:transform}
+[data-monad-pointer=true] .monad-cursor-halo[data-visible=true]{opacity:.78}
+.monad-cursor-halo[data-interactive=true]{width:42px;height:42px;border-color:#ffdc9a}
+@media(hover:hover) and (pointer:fine){
+ [data-monad-pointer=true] .monad-visual>svg,
+ [data-monad-pointer=true] :is(.feature-art,.mini-art,.explorer-art,.itinerary-mini,.estimate-art,.summary-art,.stop-art)>svg{
+  transform:translate3d(var(--monad-parallax-x),var(--monad-parallax-y),0) scale(1.065);
+  transform-origin:center;will-change:transform;
+ }
+ [data-monad-pointer=true] :is(.monad-cta,.nav-cta,.btn,.text-link):hover>svg{translate:3px 0}
+ [data-monad-pointer=true] :is(.monad-cta,.nav-cta,.btn,.text-link)>svg{transition:translate .2s}
+}
+@keyframes monadEnter{from{opacity:.78;translate:0 17px}to{opacity:1;translate:0 0}}
+[data-monad-flow=true] [data-monad-entered=true]{animation:monadEnter .7s cubic-bezier(.2,.7,.2,1) both}
+[data-soft=true] .monad-cursor-halo{display:none}
+[data-soft=true] [data-monad-entered=true]{animation:none}
+@media(max-width:700px){
+ :root{--monad-gutter:18px}
+ .monad-opening-grid{padding-inline:16px}
+ .footer-inner,.footer-bottom,.nav-inner{padding-inline:var(--monad-gutter)}
+}
+@media(prefers-reduced-motion:reduce){
+ html:not([data-soft=false]) .monad-cursor-halo{display:none}
+ html:not([data-soft=false]) [data-monad-entered=true]{animation:none}
+ html:not([data-soft=false]) .monad-visual>svg{transform:none}
+}

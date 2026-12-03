@@ -7,7 +7,7 @@
     "dev": "vite --host 0.0.0.0",
     "build": "vite build",
     "preview": "vite preview --host 0.0.0.0",
-    "test": "node scripts/verify-data.mjs && node scripts/verify-atlas.mjs"
+    "test": "node scripts/verify-data.mjs && node scripts/verify-atlas.mjs && node scripts/verify-immersion.mjs"
   },
   "dependencies": {
     "react": "18.3.1",
