@@ -1,0 +1,63 @@
+/* MONAD visual layer; original functional sections remain intact. */
+:root{--monad-nav:76px;--monad-stage:calc(100svh - var(--monad-nav));--heading:Georgia,'Times New Roman',serif;--body:'Nunito',system-ui,sans-serif;--paper:#f5f2e9;--ink:#1f302a;--radius:18px}
+.site-header{background:#132620ed;border-bottom-color:#b1bba72b}
+.logo{font-family:Georgia,serif;font-size:29px;font-weight:400;letter-spacing:.13em;line-height:1}
+.logo .logo-mark{width:31px;height:31px;background:transparent;color:#e0b881;box-shadow:none;border:1px solid #d7bb8660;border-radius:50%}
+.logo .logo-mark svg{width:19px;height:19px}
+.nav-cta,.btn{border-radius:999px}.btn-primary{box-shadow:none}.btn-primary:hover:not(:disabled){box-shadow:0 9px 22px #a7844330;transform:translateY(-2px)}.btn-primary:active:not(:disabled){box-shadow:none;transform:none}
+.eyebrow>span:first-child{display:none}.eyebrow{letter-spacing:.17em}.load-brand{letter-spacing:.14em;font-family:Georgia,serif}
+.monad-experience{height:600svh;position:relative;background:#112925;color:#f7f0dc;isolation:isolate}
+.monad-anchor{position:absolute;top:calc((100% - var(--monad-stage)) * .2);height:1px;width:1px;pointer-events:none}
+.monad-sticky{position:sticky;top:var(--monad-nav);height:var(--monad-stage);min-height:0;overflow:hidden;isolation:isolate}
+.monad-layer{position:absolute;inset:0;overflow:hidden;isolation:isolate;color:#faf2de;display:flex;flex-direction:column;justify-content:center;pointer-events:auto}
+.monad-layer[aria-hidden=true]{pointer-events:none}
+.monad-opening{background:radial-gradient(ellipse at 69% 44%,#29453d 0%,#162e2a 39%,#0d201d 78%)}
+.monad-stars{position:absolute;inset:0;pointer-events:none}.monad-stars i{position:absolute;background:#f1d9aa;border-radius:50%}
+.monad-opening-grid{width:min(1480px,calc(100% - 100px));margin:auto;display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);align-items:center;gap:2.5vw;position:relative;padding:26px 0 40px}
+.monad-heading{position:relative;z-index:3;opacity:var(--monad-copy);min-width:0}
+.monad-kicker{font:800 11px/1.4 var(--body);letter-spacing:.24em;color:#e8ce9c;display:flex;align-items:center;gap:12px}
+.monad-kicker span{width:28px;height:1px;background:currentColor}
+.monad-heading h1{font-family:Georgia,'Times New Roman',serif;font-size:clamp(74px,10.7vw,170px);line-height:.9;font-weight:400;letter-spacing:-.075em;margin:24px 0 16px;color:#f8efd9}
+.monad-subtitle{font:400 clamp(27px,4vw,54px)/1.08 Georgia,serif;letter-spacing:-.035em;color:#f4e4c2}
+.monad-line{font-size:clamp(12px,1.3vw,17px);color:#d0d8c8;margin-top:13px;max-width:420px}
+.monad-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:28px}
+.monad-cta,.monad-quiet{border:1px solid #e8c68a;color:#1b2e27;background:#e8c68a;border-radius:999px;min-height:44px;padding:12px 19px;font-size:13px;font-weight:800;display:inline-flex;gap:12px;align-items:center;justify-content:center;transition:background .2s,transform .2s}
+.monad-cta:hover{background:#fae0aa;transform:translateY(-2px)}
+.monad-quiet{border-color:#e8c68a55;color:#f6e8c9;background:#142a2470}.monad-quiet:hover{background:#31483c}
+.monad-expedition{max-width:400px;font-size:12px;color:#c5d0bd;margin-top:20px}.monad-expedition summary{cursor:pointer;width:max-content;max-width:100%;text-decoration:underline;text-underline-offset:4px}.monad-expedition p{color:#e0e2ce;margin-top:9px;line-height:1.4}.monad-expedition>div{display:flex;flex-wrap:wrap;gap:8px 15px;margin:7px 0}.monad-expedition small{color:#b9c8b7}
+.monad-globe{min-width:0;position:relative;transform:scale(var(--monad-scale));transform-origin:50% 50%}
+.monad-globe-caption{display:flex;justify-content:space-between;gap:10px;font-size:9px;font-weight:800;letter-spacing:.12em;color:#c9d4bf;padding:0 10px;opacity:var(--monad-copy)}
+.monad-atlas{height:clamp(260px,51vh,580px);position:relative;isolation:isolate;touch-action:pan-y}
+.monad-atlas>div{position:absolute!important;inset:0}.monad-atlas canvas{touch-action:pan-y!important;cursor:grab}.monad-atlas canvas:active{cursor:grabbing}
+.monad-orbit{position:absolute;inset:12% 5%;border:1px solid #bdcfb62b;border-radius:50%;transform:rotate(-25deg);pointer-events:none;z-index:-1}
+.monad-orbit.second{inset:4% 19%;transform:rotate(37deg);border-color:#e9bb6c25}
+.atlas-svg{height:100%;width:100%;cursor:grab;touch-action:pan-y}.atlas-svg:active{cursor:grabbing}.atlas-svg [role=button]{cursor:pointer}
+.atlas-beacon{display:flex;align-items:center;gap:8px;white-space:nowrap;transform:translateX(calc(50% - 5px));color:#fff0c6;font:800 11px var(--body);letter-spacing:.09em;text-shadow:0 2px 5px #122620;pointer-events:none}
+.atlas-beacon i{height:10px;width:10px;display:block;border-radius:50%;background:#ffda8b;box-shadow:0 0 0 5px #ffd28b35,0 0 15px #efb75c}
+.atlas-beacon span{background:#142a24d9;border:1px solid #dfba6e55;padding:6px 8px;border-radius:6px}.atlas-beacon small{display:block;font-size:9px;letter-spacing:0;margin-top:3px;color:#e1d9bf}
+.monad-atlas-controls{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:7px;opacity:var(--monad-copy)}
+.monad-atlas-controls button,.monad-location{display:flex;align-items:center;gap:6px;border:1px solid #c9d8be38;background:#152e2aab;color:#f1ead3;border-radius:999px;font-size:11px;min-height:37px;padding:8px 12px;margin:0}
+.monad-location select{font-size:12px;border:0;background:#152e2a;color:#f5e9d0;margin:0;padding:0 4px;max-width:155px;width:auto;cursor:pointer;outline-offset:2px}
+.monad-atlas-controls button:hover{background:#3a5145}.monad-map-note{font-size:9px;letter-spacing:.05em;text-align:center;color:#b8c7b6;margin-top:10px;opacity:var(--monad-copy)}
+.monad-opening-bottom,.monad-chapter-bottom{position:absolute;bottom:20px;left:4%;right:4%;display:flex;justify-content:space-between;gap:14px;align-items:center;font-size:10px;letter-spacing:.15em;color:#cbd5c1;opacity:var(--monad-copy)}
+.monad-opening-bottom button{display:flex;align-items:center;gap:8px;color:#f0ddad;background:none;border:0;font-size:10px;letter-spacing:.13em}
+.monad-season{background:#273f35}.monad-season-0{background:#946947}.monad-season-1{background:#52382e}.monad-season-2{background:#385762}
+.monad-visual{position:absolute;inset:0;transform:scale(var(--monad-scale));transform-origin:50% 48%;overflow:hidden;will-change:transform}
+.monad-visual svg{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover}
+.monad-season-light{position:absolute;inset:0;background:linear-gradient(0deg,#10251fe8 0%,#10251f65 23%,transparent 58%,#203a3430 100%),radial-gradient(ellipse at 65% 30%,transparent 25%,#112a232e 100%);pointer-events:none}
+.monad-season-0 .monad-season-light{background:linear-gradient(0deg,#35251ee8 0%,#56392c40 29%,transparent 70%),radial-gradient(ellipse at 76% 23%,#fbd89e45,transparent 65%)}
+.monad-season-1 .monad-season-light{background:linear-gradient(0deg,#2e221be8 0%,#2e221b44 35%,transparent 70%),radial-gradient(ellipse at 70% 20%,#e4a55555,transparent 60%)}
+.monad-season-2 .monad-visual svg{filter:saturate(.55) hue-rotate(12deg) brightness(1.16)}
+.monad-season-2 .monad-season-light{background:linear-gradient(0deg,#1a303ee6 0%,#203d5030 37%,#e0eff326 90%),radial-gradient(ellipse at 65% 23%,#d8f1f35e,transparent 65%)}
+.monad-chapter-copy{position:absolute;left:6%;right:6%;bottom:15%;z-index:3;opacity:var(--monad-copy);max-width:1120px}
+.monad-chapter-copy h2{font:400 clamp(56px,8.7vw,136px)/.95 Georgia,serif;letter-spacing:-.055em;max-width:950px;margin:17px 0 25px;color:#fff5dc;text-wrap:balance}
+.monad-chapter-bottom{color:#f7eed2}.monad-progress{position:absolute;z-index:10;bottom:0;left:0;width:100%;height:2px;background:#eee3c330;pointer-events:none}.monad-progress i{display:block;height:100%;width:100%;background:#f3d18b;transform-origin:left}
+.monad-static{height:auto}.monad-static .monad-sticky{height:auto;position:relative;top:auto;overflow:visible}.monad-static .monad-layer{position:relative;min-height:var(--monad-stage);inset:auto;mask-image:none!important;visibility:visible!important;opacity:1!important}.monad-static .monad-opening{padding:25px 0 65px}
+.monad-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+@media(max-height:720px) and (min-width:701px){.monad-atlas{height:43vh}.monad-heading h1{font-size:clamp(64px,9.4vw,140px);margin:13px 0}.monad-opening-grid{padding:12px 0 30px}.monad-actions{margin-top:18px}.monad-expedition{margin-top:13px}.monad-opening-bottom{bottom:12px}}
+@media(max-width:900px){.monad-opening-grid{width:calc(100% - 54px);gap:12px}.monad-heading h1{font-size:clamp(68px,10.9vw,115px)}.monad-globe-caption{font-size:8px}.monad-atlas{height:40vh}}
+@media(max-width:700px){:root{--monad-nav:64px}.logo{font-size:24px}.logo .logo-mark{width:28px;height:28px}.monad-opening-grid{width:calc(100% - 32px);grid-template-columns:1fr;gap:12px;padding:15px 0 38px;align-content:center;text-align:center}.monad-heading h1{font-size:clamp(62px,16vw,112px);margin:12px 0 8px}.monad-kicker{font-size:9px;letter-spacing:.15em}.monad-heading .monad-kicker{justify-content:center}.monad-subtitle{font-size:clamp(23px,6vw,36px)}.monad-line{margin:7px auto 0;font-size:11px}.monad-actions{justify-content:center;gap:8px;margin-top:14px}.monad-cta,.monad-quiet{font-size:12px;min-height:40px;padding:9px 13px}.monad-expedition{margin:9px auto 0;font-size:11px}.monad-expedition summary{margin:auto}.monad-expedition[open]{position:absolute;top:100%;left:0;right:0;z-index:8;background:#17352f;border:1px solid #c7d4b65c;border-radius:12px;padding:13px}.monad-expedition[open] summary{margin:0 auto}.monad-atlas{height:clamp(180px,35svh,320px)}.monad-globe-caption{padding:0 3px;font-size:8px}.monad-atlas-controls{gap:5px}.monad-atlas-controls button,.monad-location{padding:6px 9px;font-size:10px;min-height:34px}.monad-location select{font-size:11px;max-width:135px}.monad-map-note{font-size:8px;margin-top:6px}.monad-opening-bottom,.monad-chapter-bottom{bottom:12px;font-size:8px;letter-spacing:.08em}.monad-opening-bottom>span:last-child{display:none}.monad-opening-bottom button{font-size:9px}.monad-chapter-copy{bottom:17%}.monad-chapter-copy h2{font-size:clamp(48px,13vw,84px);margin:12px 0 19px}.monad-static .monad-opening{padding:10px 0 30px}}
+@media(max-width:700px) and (max-height:620px){.monad-atlas{height:170px}.monad-heading h1{font-size:58px}.monad-opening-grid{gap:5px;padding:6px 0 29px}.monad-opening-bottom{bottom:5px}.monad-map-note{display:none}}
+@media(max-width:700px) and (min-width:641px){:root{--monad-nav:76px}}
+/* Very short landscape/zoomed screens use ordinary flow for access to all controls. */
+@media(max-height:430px){.monad-experience{height:auto}.monad-sticky{height:auto;position:relative;top:auto;overflow:visible}.monad-layer{position:relative;min-height:520px;inset:auto;visibility:visible!important;opacity:1!important;mask-image:none!important;-webkit-mask-image:none!important;pointer-events:auto!important;--monad-scale:1!important;--monad-copy:1!important}.monad-progress,.monad-anchor{display:none}}
