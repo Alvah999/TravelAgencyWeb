@@ -120,3 +120,29 @@
  .monad-chapter-copy{bottom:10%}
  .monad-opening-bottom{justify-content:center}
 }
+
+.monad-destinations{
+ position:absolute;z-index:12;bottom:max(12px,env(safe-area-inset-bottom));left:50%;
+ transform:translateX(-50%);display:flex;gap:3px;padding:4px;width:max-content;
+ border:1px solid #dfc59260;border-radius:999px;background:#112520ed;
+ backdrop-filter:blur(14px);box-shadow:0 8px 24px #0004;
+}
+.monad-destinations button{
+ min-height:44px;padding:0 clamp(8px,2.4vw,22px);color:#f5ead2;
+ background:transparent;border:0;border-radius:999px;font:800 12px var(--body);
+}
+.monad-destinations button:hover{background:#2d493d}
+.monad-destinations button[aria-current]{background:#e8c68a;color:#1b2e27}
+.monad-destinations button:focus-visible{outline:2px solid #ffe7ae;outline-offset:2px}
+.monad-flat-anchor{position:absolute;top:0}
+.monad-chapter-copy{bottom:max(82px,11%)}
+.monad-static .monad-destinations{
+ position:absolute;top:calc(var(--monad-stage) - 62px);bottom:auto;
+}
+@media(max-width:700px){
+ .monad-opening-grid{padding-bottom:68px}
+}
+@media(max-height:430px){
+ .monad-destinations,.monad-static .monad-destinations{top:456px;bottom:auto}
+ .monad-layer.monad-opening{min-height:520px}
+}
